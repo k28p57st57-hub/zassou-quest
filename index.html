@@ -41,7 +41,7 @@ header{display:none}#stats{display:none}#game{min-height:300px}
 @media(orientation:landscape) and (max-height:460px){.hero{height:46%;bottom:34%}.foe[data-kind="oobako"]{height:43%;bottom:34%}.foe[data-kind="dokudami"]{height:37%;bottom:39%}.foe[data-kind="enokoro"]{height:35%;bottom:34%}.foe .intent{top:-56px}.foe .name{top:-37px;padding:2px 0}.foe .hp{top:-21px}.foe .bar{top:-7px}.foe .name,.foe .hp{font-size:10px}#heroLabel{font-size:10px;top:-8px}#fuelHud{height:43%;bottom:35%}}
 @media(orientation:portrait){.hero{left:9%;width:25%;height:33%;bottom:35%}.foe[data-kind="oobako"]{left:35%;width:21%;height:32%;bottom:35%}.foe[data-kind="dokudami"]{left:57%;width:20%;height:29%;bottom:42%}.foe[data-kind="enokoro"]{left:78%;width:21%;height:25%;bottom:35%}.foe .name,.foe .hp,.foe .intent{font-size:9px}#fuelHud{height:29%;bottom:36%}#heroLabel{font-size:10px}#hand{overflow-x:auto}.controls{gap:5px;flex-wrap:wrap}}
 
-/* v0.0.4: sprite-relative HUDs, readable action economy */
+/* v0.0.5: sprite-relative HUDs, readable action economy */
 .hero{left:6%;width:29%;height:48%;bottom:37%;isolation:auto}
 .foe[data-kind="oobako"]{left:35%;width:27%;height:53%;bottom:33%}
 .foe[data-kind="dokudami"]{left:59%;width:21%;height:40%;bottom:42%}
@@ -62,4 +62,30 @@ header{display:none}#stats{display:none}#game{min-height:300px}
 .energyLabel{font-size:10px;color:#e9d4a6;white-space:nowrap}.card:disabled{opacity:.43;filter:saturate(.5)}.card.selected{outline:2px solid #ffe3a0;box-shadow:0 0 12px #d1ac64}
 @media(orientation:landscape) and (max-height:460px){.hero{height:43%;bottom:39%}.foe[data-kind="oobako"]{height:46%;bottom:36%}.foe[data-kind="dokudami"]{height:35%;bottom:44%}.foe[data-kind="enokoro"]{height:28%;bottom:36%}.enemyHud{padding:3px 4px;gap:1px}.foe .enemyHud .intent,.foe .enemyHud .name{font-size:10px}.foe .enemyHud .hp,.heroHp{height:12px}#heroLabel{bottom:-25px;padding:3px 4px}.heroName{font-size:10px;margin-bottom:2px}#turnHud{padding:2px 5px}#energyDots i{width:14px;height:14px}#energyValue{font-size:17px}}
 @media(orientation:portrait){.hero{left:7%;width:29%;height:31%;bottom:38%}.foe[data-kind="oobako"]{left:35%;width:26%;height:33%;bottom:36%}.foe[data-kind="dokudami"]{left:59%;width:21%;height:25%;bottom:45%}.foe[data-kind="enokoro"]{left:79%;width:21%;height:21%;bottom:36%}.enemyHud{width:76px;padding:3px 2px}.foe .enemyHud .intent,.foe .enemyHud .name{font-size:9px}#heroLabel{width:95px}.controls{gap:5px}}
+
+/* v0.0.5: prominent enemy vitality and larger battlefield silhouettes */
+.foe[data-kind="oobako"]{left:31%;width:32%;height:57%;bottom:32%;--head-gap:25px}
+.foe[data-kind="dokudami"]{left:55%;width:26%;height:48%;bottom:36%;--head-gap:25px}
+.foe[data-kind="enokoro"]{left:75%;width:25%;height:44%;bottom:32%;--head-gap:26px}
+.enemyHud{width:clamp(100px,16vw,176px);gap:3px;padding:4px 6px}
+.foe .enemyHud .hp{height:auto;min-height:0;overflow:visible;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+.foe .enemyHud .hpText{display:block;order:-1;font-size:clamp(12px,1.5vw,17px);font-weight:800;line-height:1.1;letter-spacing:.35px;color:#fff1d5;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}
+.foe .enemyHud .bar{position:relative;inset:auto;display:block;width:100%;height:8px;overflow:hidden;background:#42251e;border:1px solid #9e825a;border-radius:4px}
+.foe .enemyHud .bar i{display:block;height:100%;background:linear-gradient(#da7758,#a33d30)}
+@media(orientation:landscape) and (max-height:460px){
+.foe[data-kind="oobako"]{left:32%;width:31%;height:51%;bottom:33%;--head-gap:24px}
+.foe[data-kind="dokudami"]{left:56%;width:25%;height:43%;bottom:37%;--head-gap:22px}
+.foe[data-kind="enokoro"]{left:76%;width:24%;height:39%;bottom:33%;--head-gap:24px}
+.enemyHud{width:clamp(96px,15vw,145px);padding:3px 5px;gap:2px}
+.foe .enemyHud .hpText{font-size:13px}.foe .enemyHud .bar{height:7px}
+}
+@media(orientation:portrait){
+.foe[data-kind="oobako"]{left:31%;width:32%;height:40%;bottom:36%;--head-gap:20px}
+.foe[data-kind="dokudami"]{left:55%;width:27%;height:34%;bottom:42%;--head-gap:20px}
+.foe[data-kind="enokoro"]{left:76%;width:24%;height:29%;bottom:36%;--head-gap:20px}
+.enemyHud{width:76px;padding:3px 3px}.foe .enemyHud .hpText{font-size:12px}
+}
+/* Keep the labels inside the viewport even when artwork is enlarged. */
+.enemyHud{bottom:auto;top:clamp(calc(-100% + 4px),calc(-52px + var(--head-gap,20px)),-12px)}
+.foe[data-kind="enokoro"] .enemyHud{left:54%}
 </style><main id="game"><header><h1>ザッソウクエスト <small>v0.0.4</small></h1><span>荒れた農地</span></header><div id="stats"></div><button id="reset">再戦</button><div id="fuelHud" role="meter" aria-label="農薬残量" aria-valuemin="0" aria-valuemax="20"><span>農薬</span><div id="fuelTube"><div id="fuelFill"></div></div><span id="fuelType">通常</span></div><div class="field"><div class="hero"><img id="hero" alt="農民"><span id="heroLabel"></span></div><div class="foes" id="foes"></div></div><div class="bottom"><div id="message"></div><div class="controls"><span id="turnHud"><span id="turnNum"></span><span class="energyLabel">行動力</span><strong id="energyValue">3/3</strong><span id="energyDots"></span></span><span id="piles"></span><label>装填：<select id="chem"><option value="normal">通常農薬</option><option value="fire">発火性農薬</option></select></label><button id="end">ターン終了</button></div><div id="hand"></div></div></main><div id="overlay"><section><h2 id="result"></h2><button id="retry">もう一度</button></section></div><script src="game.js"></script></html>
