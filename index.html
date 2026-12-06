@@ -41,7 +41,7 @@ header{display:none}#stats{display:none}#game{min-height:300px}
 @media(orientation:landscape) and (max-height:460px){.hero{height:46%;bottom:34%}.foe[data-kind="oobako"]{height:43%;bottom:34%}.foe[data-kind="dokudami"]{height:37%;bottom:39%}.foe[data-kind="enokoro"]{height:35%;bottom:34%}.foe .intent{top:-56px}.foe .name{top:-37px;padding:2px 0}.foe .hp{top:-21px}.foe .bar{top:-7px}.foe .name,.foe .hp{font-size:10px}#heroLabel{font-size:10px;top:-8px}#fuelHud{height:43%;bottom:35%}}
 @media(orientation:portrait){.hero{left:9%;width:25%;height:33%;bottom:35%}.foe[data-kind="oobako"]{left:35%;width:21%;height:32%;bottom:35%}.foe[data-kind="dokudami"]{left:57%;width:20%;height:29%;bottom:42%}.foe[data-kind="enokoro"]{left:78%;width:21%;height:25%;bottom:35%}.foe .name,.foe .hp,.foe .intent{font-size:9px}#fuelHud{height:29%;bottom:36%}#heroLabel{font-size:10px}#hand{overflow-x:auto}.controls{gap:5px;flex-wrap:wrap}}
 
-/* v0.0.5: sprite-relative HUDs, readable action economy */
+/* v0.0.6: sprite-relative HUDs, readable action economy */
 .hero{left:6%;width:29%;height:48%;bottom:37%;isolation:auto}
 .foe[data-kind="oobako"]{left:35%;width:27%;height:53%;bottom:33%}
 .foe[data-kind="dokudami"]{left:59%;width:21%;height:40%;bottom:42%}
@@ -88,4 +88,7 @@ header{display:none}#stats{display:none}#game{min-height:300px}
 /* Keep the labels inside the viewport even when artwork is enlarged. */
 .enemyHud{bottom:auto;top:clamp(calc(-100% + 4px),calc(-52px + var(--head-gap,20px)),-12px)}
 .foe[data-kind="enokoro"] .enemyHud{left:54%}
+
+/* Match the foxtail's body scale across differently padded animation canvases. */
+.foe[data-kind="enokoro"] .sprite .attack{object-fit:contain;transform:scale(1.13);transform-origin:50% 88%;}
 </style><main id="game"><header><h1>ザッソウクエスト <small>v0.0.4</small></h1><span>荒れた農地</span></header><div id="stats"></div><button id="reset">再戦</button><div id="fuelHud" role="meter" aria-label="農薬残量" aria-valuemin="0" aria-valuemax="20"><span>農薬</span><div id="fuelTube"><div id="fuelFill"></div></div><span id="fuelType">通常</span></div><div class="field"><div class="hero"><img id="hero" alt="農民"><span id="heroLabel"></span></div><div class="foes" id="foes"></div></div><div class="bottom"><div id="message"></div><div class="controls"><span id="turnHud"><span id="turnNum"></span><span class="energyLabel">行動力</span><strong id="energyValue">3/3</strong><span id="energyDots"></span></span><span id="piles"></span><label>装填：<select id="chem"><option value="normal">通常農薬</option><option value="fire">発火性農薬</option></select></label><button id="end">ターン終了</button></div><div id="hand"></div></div></main><div id="overlay"><section><h2 id="result"></h2><button id="retry">もう一度</button></section></div><script src="game.js"></script></html>
