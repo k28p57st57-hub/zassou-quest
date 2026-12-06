@@ -108,4 +108,33 @@ body{background:#171810;display:grid;place-items:center;min-height:100dvh;overfl
 @keyframes heroDamage{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-12%) rotate(-7deg);filter:brightness(2)}50%{transform:translateX(-5%) rotate(-3deg)}75%{transform:translateX(2%)}}
 @keyframes weedDamage{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(7%) rotate(5deg);filter:brightness(2)}55%{transform:translateX(-3%) rotate(-2deg)}}
 .foe .sprite{transform-origin:center bottom}.hero img{transform-origin:center bottom}
-</style><div id="rotateNotice" role="status"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><rect x="35" y="21" width="30" height="58" rx="6" transform="rotate(-35 50 50)"/><path d="M15 45a36 36 0 0 1 62-26m-2-13 3 15-15-2M85 55a36 36 0 0 1-62 26m2 13-3-15 15 2"/></svg><strong>画面を横向きにしてください</strong><small>ザッソウクエストは横画面で遊べます</small></div><main id="game"><header><h1>ザッソウクエスト <small>v0.0.9</small></h1><span>荒れた農地</span></header><div id="stats"></div><button id="reset">再戦</button><div id="fuelHud" role="meter" aria-label="農薬残量" aria-valuemin="0" aria-valuemax="20"><span>農薬</span><div id="fuelTube"><div id="fuelFill"></div></div><span id="fuelType">通常</span></div><div class="field"><div class="hero"><img id="hero" alt="農民"><span id="heroLabel"></span></div><div class="foes" id="foes"></div></div><div class="bottom"><div id="message"></div><div class="controls"><span id="turnHud"><span id="turnNum"></span><span class="energyLabel">行動力</span><strong id="energyValue">3/3</strong><span id="energyDots"></span></span><span id="piles"></span><label>装填：<select id="chem"><option value="normal">通常農薬</option><option value="fire">発火性農薬</option></select></label><button id="end">ターン終了</button></div><div id="hand"></div></div></main><div id="overlay"><section><h2 id="result"></h2><button id="retry">もう一度</button></section></div><script src="game.js"></script></html>
+/* v0.0.10: independent battlefield and hand regions, scaled to the game canvas. */
+#game{container-type:size}
+.field{inset:0 0 35%}
+.hero{left:7%;width:27%;height:72%;bottom:2%}
+#heroLabel{top:auto;bottom:calc(100% - 9px);left:50%;width:clamp(90px,17cqw,170px);max-width:none;padding:4px 6px;z-index:22}
+.heroName{font-size:clamp(10px,1.65cqh,15px)}
+.heroHp{height:clamp(13px,3.5cqh,22px)}
+.heroHp strong{font-size:clamp(11px,2.8cqh,16px);line-height:1.2}
+.foe[data-kind="oobako"]{left:33%;width:29%;height:76%;bottom:1%}
+.foe[data-kind="dokudami"]{left:57%;width:24%;height:62%;bottom:11%}
+.foe[data-kind="enokoro"]{left:77%;width:23%;height:59%;bottom:1%}
+#fuelHud{bottom:36%;height:43%;left:1%}
+.bottom{height:35%;display:grid;grid-template-rows:minmax(12px,4cqh) minmax(25px,7.5cqh) minmax(0,1fr);padding:2px 2% 4px;gap:2px}
+#message{min-height:0;line-height:1.1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(10px,2.8cqh,15px)}
+.controls{min-height:0;gap:clamp(4px,1cqw,12px);justify-content:space-between;white-space:nowrap;font-size:clamp(9px,2.7cqh,14px)}
+#turnHud{flex-shrink:0;gap:5px;padding:2px 6px}
+#energyValue{font-size:clamp(15px,4.8cqh,25px)}
+#energyDots{gap:3px}#energyDots i{width:clamp(9px,3.4cqh,18px);height:clamp(9px,3.4cqh,18px)}
+#piles{font-size:clamp(9px,2.6cqh,14px)}
+.controls label{margin-left:auto}.controls select,#end{font-size:inherit;padding:3px 6px}
+.controls #end{margin-left:0;flex-shrink:0}
+#hand{height:100%;min-height:0;justify-content:center;align-items:stretch;gap:clamp(4px,1.2cqw,14px);padding:4px 1% 1px;overflow:visible}
+.card{flex:0 1 17%;min-width:0;height:100%;max-width:160px;rotate:0deg!important;transform:none;padding:3px 4px;gap:1px;justify-content:space-between}
+.card b{font-size:clamp(10px,3cqh,17px);padding-left:14px;line-height:1.1}
+.card .symbol{font-size:clamp(14px,4.5cqh,27px);line-height:1}
+.card small{font-size:clamp(9px,2.7cqh,14px);line-height:1.15;margin:0;color:#251f16}
+.card.selected{translate:0 -3px}
+.cost{width:clamp(14px,4.5cqh,22px);height:clamp(14px,4.5cqh,22px);font-size:clamp(10px,3cqh,15px);display:grid;place-items:center;line-height:1}
+@container (max-height:330px){.bottom{height:39%;grid-template-rows:12px 23px minmax(0,1fr)}.field{bottom:39%}#fuelHud{bottom:40%;height:40%}.card .symbol{display:none}.card b{font-size:10px}.card small{font-size:9px}.hero{height:65%}.foe[data-kind="oobako"]{height:66%}.controls{gap:3px}#energyDots{display:none}#heroLabel{bottom:calc(100% - 7px)}}
+</style><div id="rotateNotice" role="status"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><rect x="35" y="21" width="30" height="58" rx="6" transform="rotate(-35 50 50)"/><path d="M15 45a36 36 0 0 1 62-26m-2-13 3 15-15-2M85 55a36 36 0 0 1-62 26m2 13-3-15 15 2"/></svg><strong>画面を横向きにしてください</strong><small>ザッソウクエストは横画面で遊べます</small></div><main id="game"><header><h1>ザッソウクエスト <small>v0.0.10</small></h1><span>荒れた農地</span></header><div id="stats"></div><button id="reset">再戦</button><div id="fuelHud" role="meter" aria-label="農薬残量" aria-valuemin="0" aria-valuemax="20"><span>農薬</span><div id="fuelTube"><div id="fuelFill"></div></div><span id="fuelType">通常</span></div><div class="field"><div class="hero"><img id="hero" alt="農民"><span id="heroLabel"></span></div><div class="foes" id="foes"></div></div><div class="bottom"><div id="message"></div><div class="controls"><span id="turnHud"><span id="turnNum"></span><span class="energyLabel">行動力</span><strong id="energyValue">3/3</strong><span id="energyDots"></span></span><span id="piles"></span><label>装填：<select id="chem"><option value="normal">通常農薬</option><option value="fire">発火性農薬</option></select></label><button id="end">ターン終了</button></div><div id="hand"></div></div></main><div id="overlay"><section><h2 id="result"></h2><button id="retry">もう一度</button></section></div><script src="game.js"></script></html>
