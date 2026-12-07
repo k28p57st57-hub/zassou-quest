@@ -135,7 +135,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 for(let col=0;col<=19;col++){let kinds;
 if(col<=3)kinds=[['start','event','battle','shop'][col]];
 else if(col===8)kinds=['shop'];else if(col===18)kinds=['heal'];else if(col===19)kinds=['boss'];
-else if([7,15].includes(col))kinds=['battle','battle','battle'];
+else if([7].includes(col))kinds=['battle','battle','battle'];
 else if([4,11].includes(col))kinds=shuffle(['battle','event','shop']);
 else if([6,13].includes(col))kinds=['heal','heal','heal'];
 else if([9,16].includes(col))kinds=['elite','elite','elite'];
@@ -143,7 +143,8 @@ else kinds=shuffle(['battle','event',pick(['shop','heal','event'])]);
 layers.push(kinds.map((k,i)=>add(col,kinds.length===1?1:i,k)));
 }
 for(let col=0;col<19;col++){const a=layers[col],b=layers[col+1];for(const i of a){const near=b.filter(j=>Math.abs(route[i][3]-route[j][3])<=1);route[i][4]=b.length===1||a.length===1?b.slice():[b.find(j=>route[j][3]===route[i][3]),...near.filter(j=>route[j][3]!==route[i][3]&&Math.random()<.48)];}}
-return route;
+const candidates=shuffle([5,10,12,15,17]).filter(()=>Math.random()<.6).slice(0,2);const removed=new Set();for(const col of candidates){const ids=layers[col];const id=pick(ids);const next=route[id][4];for(const n of route){if(n[4].includes(id))n[4]=[...new Set(n[4].flatMap(j=>j===id?next:[j]))];}removed.add(id);}
+const kept=route.map((n,i)=>i).filter(i=>!removed.has(i));const remap=new Map(kept.map((id,i)=>[id,i]));return kept.map(i=>{const n=route[i].slice();n[4]=n[4].map(j=>remap.get(j));return n});
 }
 function validMap(r){return Array.isArray(r)&&r.length>1&&r[0]?.[0]==='start'&&r.filter(n=>n[0]==='boss').length===1&&r.every((n,i)=>Array.isArray(n)&&Array.isArray(n[4])&&Number.isInteger(n[2])&&[0,1,2].includes(n[3])&&(n[0]==='boss'?n[4].length===0:n[4].length>0)&&n[4].every(j=>Number.isInteger(j)&&r[j]&&r[j][2]>n[2]));}
 const mapLength=()=>Math.max(...mapRoute.map(n=>n[2]));
