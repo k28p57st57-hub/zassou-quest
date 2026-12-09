@@ -35,6 +35,8 @@ const cost=(s,c)=>Math.max(0,c.cost-(technique(c)&&!s.used?s.discount:0));
 function allowed(s,c,energy){return !!c&&energy>=cost(s,c)&&(!technique(c)||!!s.sword)&&(!c.sword||s.sword===c.sword)&&(!c.restore||!!s.sword)&&(!c.sheathe||!!s.sword)&&(c.exact==null||s.petals===c.exact)&&(typeof c.petals!=='number'||s.petals>=c.petals)}
 function resolve(s,c,energy){if(!allowed(s,c,energy))return null;const paid=cost(s,c),before=s.petals;const spent=c.petals==='all'?before:c.petals||0;const damage=c.perPetal?spent*c.perPetal:c.lastDamage&&before===1?c.lastDamage:c.damage||0;const out={paid,damage:damage?damage+s.boost:0,hits:c.hits||1,all:!!c.all,pierce:!!c.pierce,block:c.block||0,counter:c.counter||0,draw:c.draw||0,energy:0,exhaust:!!c.exhaust,spent};if(technique(c))s.used=true;if(c.drawSword){s.sword=c.drawSword;s.petals=swords[s.sword].max;out.energy=s.drawEnergy}else{s.petals-=spent;if(c.restore)s.petals=c.restore==='max'?swords[s.sword].max:Math.min(swords[s.sword].max,s.petals+c.restore);if(c.sheathe||s.petals===0)sheathe(s)}s.boost+=c.boost||0;s.drawEnergy+=c.drawEnergy||0;s.discount+=c.discount||0;return out}
 function opening(deck,hand){if(hand.some(id=>cards[id.replace(/^bg_/,'')]?.drawSword))return;const i=deck.findIndex(id=>id.startsWith('bg_')&&cards[id.slice(3)]?.drawSword);if(i>=0&&hand.length){deck.push(hand.pop());hand.push(...deck.splice(i,1))}}
-return {cards,swords,starter,init,tick,cost,allowed,resolve,opening};
+// Replacement for the two pesticide shop slots. Sample once per shop inventory.
+function shopSwordSlots(rng=Math.random,pool=cards){const other=Object.keys(pool).filter(id=>id!=='sakura'&&pool[id].drawSword);return ['bg_sakura',other.length?'bg_'+other[Math.floor(rng()*other.length)]:'bg_sakura']}
+return {cards,swords,starter,init,tick,cost,allowed,resolve,opening,shopSwordSlots};
 })();
 if(typeof module!=='undefined')module.exports=Bodyguard;
