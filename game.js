@@ -1,10 +1,11 @@
 
 const battleMusicFiles={"elite":"根深き脅威 - Deep Rooted Menace（エリートバトル）.mp3","normal":"蠢く根 - Creeping Roots（通常バトル）.mp3","boss":"雑草魂 - Wild Roots（ボスバトル）.mp3"};
+const sector2BattleMusicFiles={"normal":"濁り水の気配 - Marsh Percussion（通常バトル）.mp3","elite":"狩られる者 - Eyes Beneath the Mire（2工区エリートバトル）.mp3","boss":"腐水の王 - Sovereign of the Mire（ボスバトル）.mp3"};
 const BATTLE_BGM_VOLUME=.19;
 let battleMusic=null,battleMusicKind=null,battleMusicWanted=false;
 function resumeBattleMusic(){if(!battleMusicWanted||document.hidden||!battleMusic||!battleMusic.paused)return;try{const p=battleMusic.play();if(p&&p.catch)p.catch(()=>{})}catch{}}
 function stopBattleMusic(){battleMusicWanted=false;if(battleMusic){battleMusic.pause();try{battleMusic.currentTime=0}catch{}}battleMusicKind=null}
-function startBattleMusic(tier){const kind=tier===7?'boss':tier===5?'elite':'normal';if(battleMusicWanted&&battleMusicKind===kind){resumeBattleMusic();return}stopBattleMusic();try{if(!battleMusic){battleMusic=new Audio();battleMusic.preload='auto';battleMusic.loop=true}battleMusic.src=encodeURIComponent(battleMusicFiles[kind]);battleMusic.volume=BATTLE_BGM_VOLUME;battleMusicKind=kind;battleMusicWanted=true;resumeBattleMusic()}catch{battleMusicWanted=false}}
+function startBattleMusic(tier){const kind=tier===7?'boss':tier===5?'elite':'normal';const sector=campaign?.sector===2?2:1,key=sector+':'+kind;if(battleMusicWanted&&battleMusicKind===key){resumeBattleMusic();return}stopBattleMusic();try{if(!battleMusic){battleMusic=new Audio();battleMusic.preload='auto';battleMusic.loop=true}battleMusic.src=encodeURIComponent((sector===2?sector2BattleMusicFiles:battleMusicFiles)[kind]);battleMusic.volume=BATTLE_BGM_VOLUME;battleMusicKind=key;battleMusicWanted=true;resumeBattleMusic()}catch{battleMusicWanted=false}}
 document.addEventListener('pointerdown',resumeBattleMusic,{passive:true});
 document.addEventListener('keydown',resumeBattleMusic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){battleMusic?.pause()}else resumeBattleMusic()});
